@@ -86,11 +86,6 @@
   .field-error.show{display:block}
   .form-error{display:none;background:#fbeeee;border:1px solid #ecc9c9;color:var(--error);border-radius:14px;padding:13px 16px;font-size:14.5px;margin-top:18px}
   .form-error.show{display:block}
-  .after-form{margin-top:20px;text-align:center;color:var(--muted);font-size:14px}
-  .fallback-link{
-    background:none;border:none;cursor:pointer;color:var(--plum);font-family:var(--sans);
-    font-size:14px;font-weight:600;text-decoration:underline;padding:2px;
-  }
   /* result */
   .result h2{margin-bottom:16px}
   .result p{margin-bottom:15px;color:#453550;font-size:16.5px}
@@ -165,34 +160,20 @@
       <h1 style="font-size:clamp(28px,6.5vw,38px)">Your pattern is ready.</h1>
       <p class="lead">We found the way you most often block, return, shrink from, or overpay for good things.</p>
       <p class="lead">Enter your name and email to see your result and receive your free 7-day receiving plan.</p>
-      <!-- Own form: POST to the official embedded-form endpoint of the
-           "Jessica - Diagnostic" funnel in Systeme.io, targeted at a
-           hidden iframe so this page never navigates or shows external
-           content. Same pattern as the Radiante diagnostic. -->
-      <form id="capture-form" method="post" novalidate
-            action="https://systeme.io/embedded/48302005/subscription"
-            target="systeme-sink">
+      <!-- Own form: name + email are sent as JSON to the capture proxy
+           (Cloudflare Worker), which forwards them to Jessica's
+           Systeme.io form. This page never navigates. -->
+      <form id="capture-form" novalidate>
         <label for="field-name">First name</label>
         <input type="text" id="field-name" name="first_name" autocomplete="given-name" placeholder="Your first name">
         <p class="field-error" id="error-name">Please enter your first name.</p>
         <label for="field-email">Email</label>
         <input type="email" id="field-email" name="email" autocomplete="email" placeholder="you@example.com">
         <p class="field-error" id="error-email">Please enter a valid email address.</p>
-        <input type="hidden" id="field-pattern-dominant" name="pattern_dominant" value="">
-        <input type="hidden" id="field-pattern-secondary" name="pattern_secondary" value="">
-        <input type="hidden" id="field-origin-clue" name="origin_clue" value="">
-        <input type="hidden" id="field-origen" name="origen" value="">
         <div class="form-error" id="form-error"></div>
         <div style="height:24px"></div>
         <button class="btn" id="btn-show" type="submit">Show my pattern</button>
       </form>
-      <iframe name="systeme-sink" id="systeme-sink" title="" aria-hidden="true"
-              tabindex="-1" style="display:none"></iframe>
-      <div class="after-form">
-        <p>Already submitted and your result didn't open?
-          <button class="fallback-link" id="btn-show-result" type="button">I left my email, show my result</button>
-        </p>
-      </div>
       <p class="small"><em>We will send your result and occasional emails about Unlocked to Receive. No spam. Unsubscribe anytime.</em></p>
       <button class="back" id="btn-back-capture" type="button">← Back to the scenes</button>
     </section>
@@ -207,18 +188,17 @@
 <script>
 "use strict";
 /* ============================================================
-   CAPTURE — Systeme.io (funnel "Jessica - Diagnostic", page 48302005)
-   This page shows its own form (first name + email) and POSTs to the
-   official embedded-form endpoint of Jessica's Systeme.io account:
-     https://systeme.io/embedded/48302005/subscription
-   targeted at a hidden iframe, so the page never navigates and no
-   external content is shown. Visible fields: first_name, email.
-   Hidden fields filled from the result and the channel before the
-   submit goes out: pattern_dominant, pattern_secondary, origin_clue,
+   CAPTURE — via proxy to Systeme.io (funnel "Jessica - Diagnostic")
+   The new Systeme.io form editor only accepts submissions from its
+   own page (no CORS, Referer checked), so this page POSTs JSON to a
+   small Cloudflare Worker proxy, which forwards it to Systeme.io
+   with the form page as Referer and returns the real status:
+     https://jessica-capture.jericsson9.workers.dev/
+   Body: {fields:[{slug,value},...], timezone} with first_name,
+   email, pattern_dominant, pattern_secondary, origin_clue and
    origen (?origen=INSTAGRAM|FACEBOOK|TIKTOK|RECEIVE).
-   The result is revealed when the iframe loads the POST response, or
-   after ~1.5s as a fallback. Revealing the result does not by itself
-   prove the lead was captured; only the Systeme.io contact list does.
+   The result is revealed only on a 2xx answer; on failure the
+   visitor sees a discreet error and can try again.
    ============================================================ */
 
 /* ---------------- Approved copy: the 12 scenes ----------------
@@ -548,25 +528,33 @@ function choose(pattern, btn){
 }
 
 function showCapture(){
-  fillHiddenFields();
   show("capture");
 }
 
-/* ---------------- Capture: hidden fields + reveal ---------------- */
-function fillHiddenFields(){
-  if (!state.result) return;
+/* ---------------- Capture: payload + reveal ---------------- */
+const CAPTURE_PROXY_URL = "https://jessica-capture.jericsson9.workers.dev/";
+
+function capturePayload(name, email){
   const r = state.result;
-  $("field-pattern-dominant").value = PATTERNS[r.dominant].label;
-  $("field-pattern-secondary").value = r.secondary ? PATTERNS[r.secondary].label : "";
-  $("field-origin-clue").value = ORIGINS[r.origin].label;
-  $("field-origen").value = channelOrigin();
+  let timezone = "UTC";
+  try { timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch(e){}
+  return {
+    fields: [
+      {slug:"first_name", value:name},
+      {slug:"email", value:email},
+      {slug:"pattern_dominant", value:PATTERNS[r.dominant].label},
+      {slug:"pattern_secondary", value:r.secondary ? PATTERNS[r.secondary].label : ""},
+      {slug:"origin_clue", value:ORIGINS[r.origin].label},
+      {slug:"origen", value:channelOrigin()}
+    ],
+    timezone: timezone
+  };
 }
 
-let submitting = false, resultRevealed = false, revealTimer = null;
+let submitting = false, resultRevealed = false;
 function revealResult(){
   if (resultRevealed) return;
   resultRevealed = true;
-  if (revealTimer) clearTimeout(revealTimer);
   renderResult();
 }
 
@@ -624,8 +612,9 @@ $("btn-back").addEventListener("click", ()=>{
 });
 $("btn-back-capture").addEventListener("click", ()=>{ state.step = 11; renderQuestion(); });
 
-$("capture-form").addEventListener("submit", ev => {
-  if (submitting) { ev.preventDefault(); return; }
+$("capture-form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  if (submitting) return;
   const name = $("field-name").value.trim();
   const email = $("field-email").value.trim();
   const nameOk = name.length >= 2;
@@ -635,32 +624,33 @@ $("capture-form").addEventListener("submit", ev => {
   $("field-email").classList.toggle("invalid", !emailOk);
   $("error-email").classList.toggle("show", !emailOk);
   $("form-error").classList.remove("show");
-  if (!nameOk || !emailOk) { ev.preventDefault(); return; }
+  if (!nameOk || !emailOk) return;
 
-  /* Valid: fill the hidden fields, then let the form POST to the
-     hidden iframe. The result opens on the iframe load, or after
-     ~1.5s if that signal never arrives. */
-  fillHiddenFields();
   submitting = true;
   state.name = name;
   const btn = $("btn-show");
   btn.disabled = true;
   btn.textContent = "Revealing your pattern\u2026";
-  revealTimer = setTimeout(revealResult, 1500);
-});
-
-/* The POST response loading in the hidden iframe is the signal that
-   Systeme.io answered. The initial load (about:blank, before any
-   submit) is ignored because submitting is still false. */
-$("systeme-sink").addEventListener("load", () => {
-  if (submitting) revealResult();
-});
-
-/* Discreet fallback, only in case the submit/reveal signal fails. */
-$("btn-show-result").addEventListener("click", () => {
-  const name = $("field-name").value.trim();
-  if (name) state.name = name;
-  revealResult();
+  try {
+    const controller = ("AbortController" in window) ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 15000) : null;
+    const response = await fetch(CAPTURE_PROXY_URL, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(capturePayload(name, email)),
+      signal: controller ? controller.signal : undefined
+    });
+    if (timer) clearTimeout(timer);
+    if (!response.ok) throw new Error("capture failed: " + response.status);
+    revealResult();
+  } catch (err) {
+    submitting = false;
+    btn.disabled = false;
+    btn.textContent = "Show my pattern";
+    const box = $("form-error");
+    box.textContent = "Something went wrong sending your details. Please check your email and try again.";
+    box.classList.add("show");
+  }
 });
 </script>
 </body>
