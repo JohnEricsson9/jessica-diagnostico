@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Blocking Your Receiving? — Jessica Thompson</title>
+<meta name="description" content="Answer 12 honest scenes and discover your receiving pattern: Giver, Shrinker, Saboteur, or Earner. Free diagnostic by Jessica Thompson.">
+<style>
+  :root{
+    --cream:#faf6ef; --cream2:#f3ead9; --ink:#33263a; --plum:#5b3a63; --plum-deep:#3d2745;
+    --gold:#c19a4b; --gold-soft:#e8d5ae; --rose:#d9a7a0; --card:#fffdf8; --muted:#7a6a80;
+    --line:#e4d8c8; --error:#a33b3b; --radius:20px;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--sans); color:var(--ink); line-height:1.55;
+    background:
+      radial-gradient(560px 380px at 110% -60px, rgba(217,167,160,.35), transparent 65%),
+      radial-gradient(520px 420px at -120px 30%, rgba(232,213,174,.5), transparent 65%),
+      linear-gradient(180deg,var(--cream) 0%,var(--cream2) 100%);
+    min-height:100vh;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:28px 20px 64px}
+  header.brand{text-align:center;margin-bottom:26px}
+  .brand .mark{
+    width:52px;height:52px;margin:0 auto 10px;border-radius:50%;
+    border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:22px;color:var(--plum);background:rgba(255,253,248,.7);
+  }
+  .brand .name{font-family:var(--serif);font-size:19px;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-deep)}
+  .brand .tag{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-top:3px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px 28px;box-shadow:0 18px 45px rgba(61,39,69,.10);
+  }
+  @media (max-width:480px){.card{padding:28px 20px}.wrap{padding:22px 14px 52px}}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);text-align:center;margin-bottom:14px}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,7.5vw,42px);line-height:1.15;text-align:center;color:var(--plum-deep)}
+  h2{font-family:var(--serif);font-weight:500;font-size:clamp(24px,6vw,31px);line-height:1.25;color:var(--plum-deep)}
+  .sub{font-family:var(--serif);font-style:italic;font-size:19px;text-align:center;color:var(--plum);margin:18px 0 6px}
+  .lead{text-align:center;color:#55455e;margin:14px auto 4px;max-width:480px}
+  .meta{text-align:center;color:var(--muted);font-size:14.5px;margin:16px 0 26px}
+  .btn{
+    display:block;width:100%;border:none;cursor:pointer;border-radius:999px;
+    background:linear-gradient(180deg,var(--plum) 0%,var(--plum-deep) 100%);
+    color:#fdf9f2;font-family:var(--sans);font-size:17px;font-weight:600;letter-spacing:.02em;
+    padding:17px 24px;transition:transform .15s ease,box-shadow .15s ease;
+    box-shadow:0 10px 24px rgba(61,39,69,.28);
+  }
+  .btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 14px 28px rgba(61,39,69,.32)}
+  .btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
+  .small{font-size:13px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
+  .patterns-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0 4px}
+  .chip{border:1px solid var(--gold-soft);background:#fbf4e4;color:var(--plum);border-radius:999px;padding:6px 14px;font-size:13.5px;letter-spacing:.04em}
+  /* progress */
+  .progress-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+  .bar{height:6px;border-radius:999px;background:#eee2cf;overflow:hidden;margin-bottom:30px}
+  .bar>i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--rose));transition:width .35s ease}
+  .scene-kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .scene-text{color:#55455e;margin:12px 0 24px;font-size:16.5px}
+  .options{display:grid;gap:12px}
+  .option{
+    text-align:left;width:100%;cursor:pointer;background:#fff;border:1.5px solid var(--line);
+    border-radius:16px;padding:16px 18px;font-family:var(--sans);font-size:16px;color:var(--ink);
+    line-height:1.45;transition:border-color .15s ease,background .15s ease,transform .15s ease;
+  }
+  .option:hover{border-color:var(--gold);background:#fdf8ec}
+  .option.selected{border-color:var(--plum);background:#f6eef7;box-shadow:inset 0 0 0 1px var(--plum)}
+  .back{
+    margin-top:26px;background:none;border:none;cursor:pointer;color:var(--muted);
+    font-family:var(--sans);font-size:15px;padding:6px 2px;
+  }
+  .back:hover{color:var(--plum)}
+  /* capture */
+  label{display:block;font-size:14px;font-weight:600;color:var(--plum-deep);margin:20px 0 7px}
+  input[type=text],input[type=email]{
+    width:100%;border:1.5px solid var(--line);border-radius:14px;background:#fff;
+    padding:15px 16px;font-family:var(--sans);font-size:16.5px;color:var(--ink);outline:none;
+  }
+  input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(193,154,75,.18)}
+  input.invalid{border-color:var(--error)}
+  .field-error{display:none;color:var(--error);font-size:13.5px;margin-top:6px}
+  .field-error.show{display:block}
+  .form-error{display:none;background:#fbeeee;border:1px solid #ecc9c9;color:var(--error);border-radius:14px;padding:13px 16px;font-size:14.5px;margin-top:18px}
+  .form-error.show{display:block}
+  .after-form{margin-top:20px;text-align:center;color:var(--muted);font-size:14px}
+  .fallback-link{
+    background:none;border:none;cursor:pointer;color:var(--plum);font-family:var(--sans);
+    font-size:14px;font-weight:600;text-decoration:underline;padding:2px;
+  }
+  /* result */
+  .result h2{margin-bottom:16px}
+  .result p{margin-bottom:15px;color:#453550;font-size:16.5px}
+  .result .pattern-name{color:var(--plum);font-style:italic}
+  .secondary{
+    background:#f6eef7;border:1px solid #e2d2e8;border-radius:16px;padding:16px 18px;margin:20px 0;
+    font-size:15.5px;color:#4a3654;
+  }
+  .block{margin-top:34px}
+  .block h3{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--plum-deep);margin-bottom:14px}
+  .block h3 .rule{display:block;width:44px;height:2px;background:var(--gold);margin-top:9px;border-radius:2px}
+  .signs{list-style:none;display:grid;gap:10px}
+  .signs li{padding-left:28px;position:relative;color:#453550}
+  .signs li::before{content:"✦";position:absolute;left:2px;color:var(--gold);font-size:14px;top:2px}
+  .origin{background:linear-gradient(180deg,#fdf8ec,#fbf2dd);border:1px solid var(--gold-soft);border-radius:16px;padding:22px 20px}
+  .origin h3{margin-bottom:10px}
+  .origin p:last-child{margin-bottom:0}
+  .days{display:grid;gap:12px}
+  .day{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .day .n{
+    flex:0 0 40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);color:var(--plum);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:17px;background:#fdf8ec;
+  }
+  .day .t{font-weight:600;color:var(--plum-deep)}
+  .day .d{color:#55455e;font-size:15.5px;margin-top:2px}
+  .bridge{margin-top:34px;border-top:1px solid var(--line);padding-top:28px}
+  .disclaimer{font-size:12.5px;color:var(--muted);text-align:center;margin-top:26px;line-height:1.6}
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="brand">
+    <div class="mark" aria-hidden="true">J</div>
+    <div class="name">Jessica Thompson</div>
+    <div class="tag">Receive without guilt</div>
+  </header>
+
+  <main class="card">
+    <!-- INTRO -->
+    <section id="screen-intro" class="screen active">
+      <div class="eyebrow">Free diagnostic</div>
+      <h1>What's Blocking Your Receiving?</h1>
+      <p class="sub">You don't have a money problem. You may have a receiving pattern.</p>
+      <p class="lead">Answer 12 honest scenes and discover what happens inside you when money, help, love, praise, or a bigger opportunity tries to come closer.</p>
+      <div class="patterns-row" aria-hidden="true">
+        <span class="chip">The Giver</span><span class="chip">The Shrinker</span>
+        <span class="chip">The Saboteur</span><span class="chip">The Earner</span>
+      </div>
+      <p class="meta"><strong>Takes about 3 minutes. No right answers.</strong><br>Choose the reaction that feels most like you.</p>
+      <button class="btn" id="btn-start" type="button">Start my free diagnostic</button>
+      <p class="small"><em>This is an educational self-reflection tool, not a medical, psychological, or financial diagnosis.</em></p>
+    </section>
+
+    <!-- QUESTION -->
+    <section id="screen-question" class="screen" aria-live="polite">
+      <div class="progress-head"><span id="progress-label">Scene 1 of 12</span><span id="progress-pct">8%</span></div>
+      <div class="bar"><i id="progress-fill"></i></div>
+      <div class="scene-kicker" id="scene-kicker">Scene 1</div>
+      <h2 id="scene-title" tabindex="-1"></h2>
+      <p class="scene-text" id="scene-text"></p>
+      <div class="options" id="options" role="radiogroup" aria-label="Choose the reaction that feels most like you"></div>
+      <button class="back" id="btn-back" type="button">← Back</button>
+    </section>
+
+    <!-- CAPTURE -->
+    <section id="screen-capture" class="screen">
+      <div class="eyebrow">Your result</div>
+      <h1 style="font-size:clamp(28px,6.5vw,38px)">Your pattern is ready.</h1>
+      <p class="lead">We found the way you most often block, return, shrink from, or overpay for good things.</p>
+      <p class="lead">Enter your name and email to see your result and receive your free 7-day receiving plan.</p>
+      <!-- Own form: POST to the official embedded-form endpoint of the
+           "Jessica - Diagnostic" funnel in Systeme.io, targeted at a
+           hidden iframe so this page never navigates or shows external
+           content. Same pattern as the Radiante diagnostic. -->
+      <form id="capture-form" method="post" novalidate
+            action="https://systeme.io/embedded/48302005/subscription"
+            target="systeme-sink">
+        <label for="field-name">First name</label>
+        <input type="text" id="field-name" name="first_name" autocomplete="given-name" placeholder="Your first name">
+        <p class="field-error" id="error-name">Please enter your first name.</p>
+        <label for="field-email">Email</label>
+        <input type="email" id="field-email" name="email" autocomplete="email" placeholder="you@example.com">
+        <p class="field-error" id="error-email">Please enter a valid email address.</p>
+        <input type="hidden" id="field-pattern-dominant" name="pattern_dominant" value="">
+        <input type="hidden" id="field-pattern-secondary" name="pattern_secondary" value="">
+        <input type="hidden" id="field-origin-clue" name="origin_clue" value="">
+        <input type="hidden" id="field-origen" name="origen" value="">
+        <div class="form-error" id="form-error"></div>
+        <div style="height:24px"></div>
+        <button class="btn" id="btn-show" type="submit">Show my pattern</button>
+      </form>
+      <iframe name="systeme-sink" id="systeme-sink" title="" aria-hidden="true"
+              tabindex="-1" style="display:none"></iframe>
+      <div class="after-form">
+        <p>Already submitted and your result didn't open?
+          <button class="fallback-link" id="btn-show-result" type="button">I left my email, show my result</button>
+        </p>
+      </div>
+      <p class="small"><em>We will send your result and occasional emails about Unlocked to Receive. No spam. Unsubscribe anytime.</em></p>
+      <button class="back" id="btn-back-capture" type="button">← Back to the scenes</button>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen result" aria-live="polite"></section>
+  </main>
+
+  <footer>Unlocked to Receive · 14 mornings to receive money, help, and good things without guilt</footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   CAPTURE — Systeme.io (funnel "Jessica - Diagnostic", page 48302005)
+   This page shows its own form (first name + email) and POSTs to the
+   official embedded-form endpoint of Jessica's Systeme.io account:
+     https://systeme.io/embedded/48302005/subscription
+   targeted at a hidden iframe, so the page never navigates and no
+   external content is shown. Visible fields: first_name, email.
+   Hidden fields filled from the result and the channel before the
+   submit goes out: pattern_dominant, pattern_secondary, origin_clue,
+   origen (?origen=INSTAGRAM|FACEBOOK|TIKTOK|RECEIVE).
+   The result is revealed when the iframe loads the POST response, or
+   after ~1.5s as a fallback. Revealing the result does not by itself
+   prove the lead was captured; only the Systeme.io contact list does.
+   ============================================================ */
+
+/* ---------------- Approved copy: the 12 scenes ----------------
+   Each option scores 1 point for its pattern. Patterns are never
+   shown to the visitor. */
+const QUESTIONS = [
+  { title:"You need to name your price",
+    text:"A client asks, “How much?” Your work is good. You know the number you want to say. What happens first?",
+    options:[
+      {t:"I lower the price before they can object.", p:"Shrinker"},
+      {t:"I add extra work so the price feels justified.", p:"Earner"},
+      {t:"I think about who needs the money more than I do.", p:"Giver"},
+      {t:"I say the number, then immediately want to take it back.", p:"Saboteur"}]},
+  { title:"Extra money arrives",
+    text:"You receive an unexpected payment, bonus, refund, or gift. What is your first honest reaction?",
+    options:[
+      {t:"I start deciding who I can help with it.", p:"Giver"},
+      {t:"I feel nervous, as if it might disappear or be taken back.", p:"Saboteur"},
+      {t:"I tell myself it was luck and probably won't happen again.", p:"Shrinker"},
+      {t:"I feel I need to work even harder to deserve keeping it.", p:"Earner"}]},
+  { title:"You have a good month",
+    text:"For once, money is better than usual. Then what usually happens?",
+    options:[
+      {t:"A surprise expense, loan, gift, or emergency pulls me back to the same place.", p:"Saboteur"},
+      {t:"I give more away because keeping it feels selfish.", p:"Giver"},
+      {t:"I hide the win or play it down so nobody expects more from me.", p:"Shrinker"},
+      {t:"I fill every free hour with work because resting feels dangerous.", p:"Earner"}]},
+  { title:"You want something for yourself",
+    text:"You see something you would genuinely love — not a need, a desire. What voice shows up?",
+    options:[
+      {t:"“Other people need this money more.”", p:"Giver"},
+      {t:"“Who do you think you are?”", p:"Shrinker"},
+      {t:"“Buy it now, before something goes wrong.”", p:"Saboteur"},
+      {t:"“You can have it after you suffer a little more.”", p:"Earner"}]},
+  { title:"Someone compliments you",
+    text:"A person sincerely says, “You did an amazing job.” What do you do?",
+    options:[
+      {t:"I deflect it: “It was nothing.”", p:"Shrinker"},
+      {t:"I immediately compliment them back so the attention moves away.", p:"Giver"},
+      {t:"I wonder what they want from me.", p:"Saboteur"},
+      {t:"I think about everything I still haven't done well enough.", p:"Earner"}]},
+  { title:"Help is offered",
+    text:"Someone offers real help — time, money, support, or an introduction. What happens inside you?",
+    options:[
+      {t:"I say, “I'm fine,” even when I'm not.", p:"Giver"},
+      {t:"I feel smaller, as if needing help proves I'm failing.", p:"Shrinker"},
+      {t:"I accept, then feel anxious about owing them.", p:"Saboteur"},
+      {t:"I try to repay it immediately, with interest.", p:"Earner"}]},
+  { title:"A bigger opportunity appears",
+    text:"A door opens that could change your income or visibility. What is your first move?",
+    options:[
+      {t:"I ask who else might deserve it more.", p:"Giver"},
+      {t:"I shrink: “I'm not ready. I'm not that kind of woman.”", p:"Shrinker"},
+      {t:"I delay, overthink, or create a problem until the moment passes.", p:"Saboteur"},
+      {t:"I say yes, then punish myself with impossible pressure.", p:"Earner"}]},
+  { title:"You finally rest",
+    text:"You take a day off. No producing, no fixing, no proving. How does it feel?",
+    options:[
+      {t:"Guilty — someone probably needs me.", p:"Giver"},
+      {t:"Invisible — if I'm not useful, who am I?", p:"Shrinker"},
+      {t:"Restless — I'm waiting for something to go wrong.", p:"Saboteur"},
+      {t:"Undeserved — rest is for after everything is done.", p:"Earner"}]},
+  { title:"At home, love felt safest when you were…",
+    text:"Think about the girl you had to be. Which sentence feels closest?",
+    options:[
+      {t:"The helper. The one who noticed everyone's needs.", p:"Giver"},
+      {t:"The quiet one. The one who didn't take up too much space.", p:"Shrinker"},
+      {t:"The careful one. The one who tried to prevent conflict.", p:"Saboteur"},
+      {t:"The good one. The one who achieved, behaved, and didn't disappoint.", p:"Earner"}]},
+  { title:"When your parents were stressed, sad, or overwhelmed…",
+    text:"What did young you learn to do?",
+    options:[
+      {t:"Comfort them, listen to them, or carry the emotional weather of the house.", p:"Giver"},
+      {t:"Become invisible until the storm passed.", p:"Shrinker"},
+      {t:"Watch every sign and try to keep peace at any cost.", p:"Saboteur"},
+      {t:"Be perfect so I would not add another problem.", p:"Earner"}]},
+  { title:"Money in your childhood home felt like…",
+    text:"Choose the atmosphere you remember most.",
+    options:[
+      {t:"Sacrifice. Someone always went without so others could have.", p:"Giver"},
+      {t:"Shame. Wanting more felt greedy, embarrassing, or “not for people like us.”", p:"Shrinker"},
+      {t:"Tension. Fights, secrecy, fear, or sudden loss.", p:"Saboteur"},
+      {t:"Proof. Money came only through exhaustion, and rest had to be earned.", p:"Earner"}]},
+  { title:"Having more than your family feels…",
+    text:"Imagine becoming visibly more prosperous than the people who raised you. What rises first?",
+    options:[
+      {t:"I would need to give a lot back before I could enjoy it.", p:"Giver"},
+      {t:"I would feel exposed, judged, or too different.", p:"Shrinker"},
+      {t:"I would worry something bad would balance it out.", p:"Saboteur"},
+      {t:"I would need to work twice as hard to prove I earned the right.", p:"Earner"}]}
+];
+
+/* ---------------- Approved copy: results ---------------- */
+const PATTERNS = {
+  Giver: {
+    label:"The Giver",
+    headline:"The Giver: you know how to carry everyone. Receiving is the hard part.",
+    secondaryLine:"you give to everyone first and feel guilty keeping good things for yourself",
+    body:[
+      "You are often the woman people call when something falls apart. You notice needs before they are spoken. You give time, money, patience, forgiveness, and energy — sometimes before anyone asks.",
+      "But when care turns toward you, something tightens.",
+      "Help can feel like debt. A gift can feel like pressure. Rest can feel selfish. Even money can leave your hands quickly because keeping it feels less safe than being needed.",
+      "This pattern often begins early. Maybe you were the daughter who listened, comforted, mediated, or held the emotional weather of the house. Love became something you earned by being useful.",
+      "You do not need to become colder. You need to learn that receiving does not make you a burden."],
+    signs:[
+      "You say “I'm fine” when you are not.",
+      "You feel guilty spending on yourself.",
+      "You repay kindness immediately so you do not owe anyone.",
+      "You are more comfortable being needed than being supported."],
+    plan:[
+      ["Receive one compliment.","Say only: “Thank you.” Do not deflect or return it immediately."],
+      ["Accept one small help.","Let someone carry, pay, open, explain, or assist without apologizing."],
+      ["Keep one good thing.","When money or praise arrives, wait 24 hours before giving it away."],
+      ["Name one need.","Write: “What I actually need today is…”"],
+      ["Spend without a speech.","Buy one small thing for yourself without justifying it to anyone."],
+      ["Let someone else solve it.","Do not rescue a problem that is not yours."],
+      ["Practice the sentence.","“I can receive and still be a loving woman.”"]],
+    bridge:[
+      "Your pattern will not change because you understood it once. It changes in small mornings, before the old reflex takes over.",
+      "That is why <strong>Unlocked to Receive</strong> gives you 14 short morning audios to practice receiving without guilt, debt, or disappearing into everyone else's needs."]
+  },
+  Shrinker: {
+    label:"The Shrinker",
+    headline:"The Shrinker: when something good comes closer, you become smaller.",
+    secondaryLine:"you make yourself smaller when money, praise, or visibility comes closer",
+    body:[
+      "You may want more money, visibility, love, or opportunity — until it actually appears.",
+      "Then your voice drops. You lower the price. You hide the win. You tell yourself another woman is more ready, more beautiful, more qualified, more deserving.",
+      "Shrinking once protected you. Maybe being seen brought criticism. Maybe wanting more made you feel greedy, exposed, or different from your family. Staying small felt safer than being judged.",
+      "But small is not the same as safe. It is only familiar.",
+      "You do not need to become loud or arrogant. You need to stay present when good things ask you to take up your real space."],
+    signs:[
+      "You undercharge or discount before anyone objects.",
+      "You hide success so nobody expects more.",
+      "Compliments make you uncomfortable.",
+      "Opportunities feel like they belong to another kind of woman."],
+    plan:[
+      ["Say the full price.","No discount, no apology, no extra explanation."],
+      ["Keep the compliment.","Write it down instead of arguing with it."],
+      ["Be visible once.","Post, speak, ask, or apply before you feel fully ready."],
+      ["Name the desire.","Complete: “If I were not afraid of being judged, I would want…”"],
+      ["Stop playing it down.","Tell one person one true good thing that happened."],
+      ["Take the seat.","Choose the better chair, the clearer sentence, the direct request."],
+      ["Practice the sentence.","“I can be seen and still be safe.”"]],
+    bridge:[
+      "Insight alone will not stop the shrink reflex. Your body needs a new morning practice: staying, breathing, and receiving without making yourself smaller.",
+      "<strong>Unlocked to Receive</strong> was created for that exact moment — 14 mornings to stop shrinking when good things come."]
+  },
+  Saboteur: {
+    label:"The Saboteur",
+    headline:"The Saboteur: good things arrive, and something in you sends them back.",
+    secondaryLine:"good things arrive, and something in you quietly sends them back",
+    body:[
+      "You can work hard. You can even create a good month. But somehow the money leaks, the opportunity cools, the relationship destabilizes, or an emergency returns you to the same familiar level.",
+      "This is not because you are careless or cursed.",
+      "For many women, growth once meant tension. Money meant fighting. Having more meant guilt, danger, envy, or loss. So the nervous system learned a strange rule: “Return to normal before something bad happens.”",
+      "Sabotage can look like spending, lending, delaying, picking a fight, missing the deadline, or waiting until the door closes.",
+      "You do not need more pressure. You need to learn how to stay when life gets better."],
+    signs:[
+      "Good months are followed by strange expenses or setbacks.",
+      "Extra money makes you anxious instead of calm.",
+      "You delay decisions until opportunities expire.",
+      "You feel safer at a familiar level, even when it hurts."],
+    plan:[
+      ["Pause before the leak.","Wait 24 hours before spending, lending, or fixing with new money."],
+      ["Name the fear.","Complete: “If this good thing stayed, I'm afraid…”"],
+      ["Protect one amount.","Move a small amount somewhere you will not touch this week."],
+      ["Finish one delayed step.","Send the message, invoice, application, or reply."],
+      ["Notice the urge.","When you want to create urgency, breathe and wait ten minutes."],
+      ["Let it be boring.","Practice having a good day without manufacturing a problem."],
+      ["Practice the sentence.","“Good things are allowed to stay.”"]],
+    bridge:[
+      "Your pattern activates after the win, not before it. That is why willpower is not enough. You need a daily practice for the moment your system wants to return everything to the old level.",
+      "<strong>Unlocked to Receive</strong> gives you 14 mornings to receive, hold, and stop sending good things back."]
+  },
+  Earner: {
+    label:"The Earner",
+    headline:"The Earner: you only feel allowed to receive after you have suffered enough.",
+    secondaryLine:"you only feel allowed to receive after you have worked or suffered enough",
+    body:[
+      "You are capable, responsible, and used to carrying weight. You may even be proud of how much you can endure.",
+      "But ease makes you suspicious. If money, love, help, or success arrives without exhaustion, part of you asks: “Did I really earn this?”",
+      "Maybe approval came when you achieved. Maybe rest looked lazy. Maybe sacrifice was praised as love. So your system learned: “First prove. First suffer. Then maybe you may receive.”",
+      "The problem is that the finish line keeps moving.",
+      "You do not need to stop being strong. You need to learn that your worth is not measured by how tired you are."],
+    signs:[
+      "Rest creates guilt or anxiety.",
+      "You overdeliver to justify every price.",
+      "Easy money feels undeserved or unsafe.",
+      "You cannot enjoy a win before finding the next task."],
+    plan:[
+      ["Receive before producing.","Eat, breathe, or sit in sunlight before checking messages."],
+      ["Stop at enough.","End one task when it is complete, not perfect."],
+      ["Accept without repayment.","Let a kindness remain a kindness."],
+      ["Price without punishment.","Name the number without adding extra work."],
+      ["Rest on purpose.","Take 20 guilt-free minutes and notice what rises."],
+      ["Enjoy one win.","Do not immediately replace it with a new demand."],
+      ["Practice the sentence.","“I do not have to suffer to deserve good things.”"]],
+    bridge:[
+      "You do not need another strategy to work harder. You need mornings that teach your body a different rule: receiving can be calm, clean, and unearned by pain.",
+      "That is the practice inside <strong>Unlocked to Receive</strong>."]
+  }
+};
+
+/* ---------------- Approved copy: origin clues ---------------- */
+const ORIGINS = {
+  daughter: {
+    label:"The Daughter Who Held Everyone",
+    body:[
+      "Your answers suggest you may have learned early to read the room, calm adults, and put your needs last. That can create a woman who is excellent at giving and strangely uncomfortable being cared for.",
+      "This is not about blaming your parents. It is about noticing the role you learned — and gently stepping out of it."]
+  },
+  tension: {
+    label:"Money Meant Tension",
+    body:[
+      "Your answers suggest money may have been connected to fighting, secrecy, fear, or sudden loss at home. If so, receiving more can still feel dangerous, even when your adult life is different.",
+      "The work is not to force abundance. The work is to teach your body that good things do not always arrive with a bill of pain."]
+  },
+  betrayal: {
+    label:"More Felt Like Betrayal",
+    body:[
+      "Your answers suggest having more than your family may bring guilt, exposure, or fear of becoming different from the people you love.",
+      "Loyalty is beautiful. But loyalty does not require staying small, tired, or underpaid."]
+  },
+  earned: {
+    label:"Love Had to Be Earned",
+    body:[
+      "Your answers suggest approval may have been linked to being good, useful, successful, or self-sacrificing. That can make ease feel undeserved and rest feel like failure.",
+      "You are allowed to receive before you are exhausted."]
+  }
+};
+
+/* ---------------- Scoring (pure, testable) ----------------
+   answers: array of 12 pattern keys, one per scene.
+   Internal instruction from the approved copy:
+   - Q9/Q10 caring/comforting  -> The Daughter Who Held Everyone
+   - Q11 scarcity/fighting/secrecy -> Money Meant Tension
+   - Q12 guilt/loyalty -> More Felt Like Betrayal
+   - performance/sacrifice answers -> Love Had to Be Earned
+   The clue is a reflection reading, not a conclusion about her family. */
+const PATTERN_ORDER = ["Giver","Shrinker","Saboteur","Earner"];
+function scoreAnswers(answers){
+  const scores = {Giver:0, Shrinker:0, Saboteur:0, Earner:0};
+  answers.forEach(p => { if (scores.hasOwnProperty(p)) scores[p]++; });
+  const ranked = PATTERN_ORDER.slice().sort((a,b) => scores[b]-scores[a]);
+  const dominant = ranked[0];
+  const secondary = scores[ranked[1]] === scores[dominant] ? ranked[1] : null;
+
+  const q9=answers[8], q10=answers[9], q11=answers[10], q12=answers[11];
+  const clue = {daughter:0, tension:0, betrayal:0, earned:0};
+  if (q9==="Giver") clue.daughter+=2;
+  if (q10==="Giver") clue.daughter+=2;
+  if (q10==="Saboteur") clue.daughter+=1;              /* keeping the peace */
+  if (q11==="Saboteur") clue.tension+=3;               /* fights, secrecy, fear */
+  if (q11==="Shrinker") clue.tension+=1;               /* scarcity/shame at home */
+  if (q12==="Giver") clue.betrayal+=2;                 /* give back before enjoying */
+  if (q12==="Shrinker") clue.betrayal+=2;              /* exposed / too different */
+  if (q12==="Saboteur") clue.betrayal+=1;
+  if (q9==="Earner") clue.earned+=1;                   /* achieved, behaved */
+  if (q10==="Earner") clue.earned+=1;                  /* be perfect */
+  if (q11==="Earner") clue.earned+=2;                  /* exhaustion / proof */
+  if (q11==="Giver") clue.earned+=1;                   /* sacrifice */
+  if (q12==="Earner") clue.earned+=1;                  /* prove I earned the right */
+  const clueOrder = ["daughter","tension","betrayal","earned"];
+  const origin = clueOrder.slice().sort((a,b)=>clue[b]-clue[a])[0];
+
+  return {scores, dominant, secondary, origin, clueScores:clue};
+}
+
+/* ---------------- Channel origin (?origen=) ---------------- */
+function channelOrigin(){
+  try{
+    const raw = (new URLSearchParams(window.location.search).get("origen") || "").toUpperCase();
+    return ["INSTAGRAM","FACEBOOK","TIKTOK","RECEIVE"].includes(raw) ? raw : "RECEIVE";
+  }catch(e){ return "RECEIVE"; }
+}
+
+/* ---------------- App state & flow ---------------- */
+const state = { step:-1, answers:new Array(12).fill(null), result:null, name:"" };
+const $ = id => document.getElementById(id);
+const screens = ["intro","question","capture","result"];
+
+function show(name){
+  screens.forEach(s => $("screen-"+s).classList.toggle("active", s===name));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQuestion(){
+  const i = state.step, q = QUESTIONS[i];
+  $("progress-label").textContent = "Scene " + (i+1) + " of 12";
+  const pct = Math.round(((i+1)/12)*100);
+  $("progress-pct").textContent = pct + "%";
+  $("progress-fill").style.width = pct + "%";
+  $("scene-kicker").textContent = "Scene " + (i+1);
+  $("scene-title").textContent = q.title;
+  $("scene-text").textContent = q.text;
+  const box = $("options");
+  box.innerHTML = "";
+  q.options.forEach(opt => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "option" + (state.answers[i]===opt.p ? " selected" : "");
+    b.setAttribute("role","radio");
+    b.setAttribute("aria-checked", state.answers[i]===opt.p ? "true" : "false");
+    b.textContent = opt.t;
+    b.addEventListener("click", () => choose(opt.p, b));
+    box.appendChild(b);
+  });
+  $("btn-back").textContent = i===0 ? "← Back to start" : "← Back";
+  show("question");
+}
+
+let advancing = false;
+function choose(pattern, btn){
+  if (advancing) return;
+  advancing = true;
+  state.answers[state.step] = pattern;
+  document.querySelectorAll(".option").forEach(o=>{
+    o.classList.toggle("selected", o===btn);
+    o.setAttribute("aria-checked", o===btn ? "true" : "false");
+  });
+  setTimeout(()=>{
+    advancing = false;
+    if (state.step < 11){ state.step++; renderQuestion(); }
+    else { state.result = scoreAnswers(state.answers); showCapture(); }
+  }, 260);
+}
+
+function showCapture(){
+  fillHiddenFields();
+  show("capture");
+}
+
+/* ---------------- Capture: hidden fields + reveal ---------------- */
+function fillHiddenFields(){
+  if (!state.result) return;
+  const r = state.result;
+  $("field-pattern-dominant").value = PATTERNS[r.dominant].label;
+  $("field-pattern-secondary").value = r.secondary ? PATTERNS[r.secondary].label : "";
+  $("field-origin-clue").value = ORIGINS[r.origin].label;
+  $("field-origen").value = channelOrigin();
+}
+
+let submitting = false, resultRevealed = false, revealTimer = null;
+function revealResult(){
+  if (resultRevealed) return;
+  resultRevealed = true;
+  if (revealTimer) clearTimeout(revealTimer);
+  renderResult();
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function renderResult(){
+  const r = state.result, P = PATTERNS[r.dominant], O = ORIGINS[r.origin];
+  const firstName = esc(state.name.trim().split(/\s+/)[0]);
+  let html = "";
+  html += '<div class="eyebrow">Your receiving pattern</div>';
+  html += "<h2>" + firstName + ', your dominant pattern is <span class="pattern-name">' + P.label + "</span>.</h2>";
+  html += "<p>This does not mean you are broken. It means a younger part of you learned a rule about love, safety, money, and receiving — and that rule may still be running quietly today.</p>";
+  html += "<p>Read slowly. Notice which sentences feel uncomfortably familiar. That recognition is the beginning.</p>";
+  html += '<div class="block"><h3>' + P.headline + '<span class="rule"></span></h3>';
+  P.body.forEach(par => { html += "<p>" + par + "</p>"; });
+  html += "</div>";
+  if (r.secondary){
+    html += '<div class="secondary">Your answers were tied, so there is a second pattern close behind: <strong>' +
+      PATTERNS[r.secondary].label + "</strong> — " + PATTERNS[r.secondary].secondaryLine +
+      ". Many women carry a dominant pattern with a quieter second one underneath.</div>";
+  }
+  html += '<div class="block origin"><div class="scene-kicker">Your origin clue</div><h3>' + O.label + "</h3>";
+  O.body.forEach(par => { html += "<p>" + par + "</p>"; });
+  html += "</div>";
+  html += '<div class="block"><h3>Signs this is active<span class="rule"></span></h3><ul class="signs">';
+  P.signs.forEach(s => { html += "<li>" + s + "</li>"; });
+  html += "</ul></div>";
+  html += '<div class="block"><h3>Your free 7-day receiving plan<span class="rule"></span></h3><div class="days">';
+  P.plan.forEach((d,i) => {
+    html += '<div class="day"><div class="n">' + (i+1) + '</div><div><div class="t">Day ' + (i+1) +
+      " — " + d[0] + '</div><div class="d">' + d[1] + "</div></div></div>";
+  });
+  html += "</div></div>";
+  html += '<div class="bridge">';
+  P.bridge.forEach(par => { html += "<p>" + par + "</p>"; });
+  html += "<p>Your pattern is not your identity. It is a learned response.</p>";
+  html += "<p>For the next 7 days, follow your plan. Notice the exact moment you want to give it back, shrink, sabotage, or overpay with effort. That moment is where change begins.</p>";
+  html += "<p>If you want a guided practice for those moments, begin <strong>Unlocked to Receive</strong> — 14 short morning audios for women who are ready to receive without guilt.</p>";
+  /* Purchase button intentionally disabled: the product does not exist yet.
+     When Unlocked to Receive is live, replace this with the checkout link. */
+  html += '<button class="btn" type="button" disabled aria-disabled="true">Begin my 14 mornings — coming soon</button>';
+  html += '<p class="disclaimer"><em>This diagnostic is for education and self-reflection. It does not diagnose trauma, mental-health conditions, or financial outcomes, and it does not promise income or manifestation results.</em></p>';
+  html += "</div>";
+  $("screen-result").innerHTML = html;
+  show("result");
+}
+
+/* ---------------- Wire up ---------------- */
+$("btn-start").addEventListener("click", ()=>{ state.step = 0; renderQuestion(); });
+$("btn-back").addEventListener("click", ()=>{
+  if (state.step <= 0){ state.step = -1; show("intro"); }
+  else { state.step--; renderQuestion(); }
+});
+$("btn-back-capture").addEventListener("click", ()=>{ state.step = 11; renderQuestion(); });
+
+$("capture-form").addEventListener("submit", ev => {
+  if (submitting) { ev.preventDefault(); return; }
+  const name = $("field-name").value.trim();
+  const email = $("field-email").value.trim();
+  const nameOk = name.length >= 2;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  $("field-name").classList.toggle("invalid", !nameOk);
+  $("error-name").classList.toggle("show", !nameOk);
+  $("field-email").classList.toggle("invalid", !emailOk);
+  $("error-email").classList.toggle("show", !emailOk);
+  $("form-error").classList.remove("show");
+  if (!nameOk || !emailOk) { ev.preventDefault(); return; }
+
+  /* Valid: fill the hidden fields, then let the form POST to the
+     hidden iframe. The result opens on the iframe load, or after
+     ~1.5s if that signal never arrives. */
+  fillHiddenFields();
+  submitting = true;
+  state.name = name;
+  const btn = $("btn-show");
+  btn.disabled = true;
+  btn.textContent = "Revealing your pattern\u2026";
+  revealTimer = setTimeout(revealResult, 1500);
+});
+
+/* The POST response loading in the hidden iframe is the signal that
+   Systeme.io answered. The initial load (about:blank, before any
+   submit) is ignored because submitting is still false. */
+$("systeme-sink").addEventListener("load", () => {
+  if (submitting) revealResult();
+});
+
+/* Discreet fallback, only in case the submit/reveal signal fails. */
+$("btn-show-result").addEventListener("click", () => {
+  const name = $("field-name").value.trim();
+  if (name) state.name = name;
+  revealResult();
+});
+</script>
+</body>
+</html>
